@@ -1,0 +1,23 @@
+-- UI References
+local mainFrame = script.Parent
+local progressBar = mainFrame:WaitForChild("ProgressBarBackground")
+local progressFill = progressBar:WaitForChild("ProgressFill")
+local percentLabel = progressBar:WaitForChild("PercentLabel")
+
+-- Make percent text red
+percentLabel.TextColor3 = Color3.fromRGB(255, 0, 0)
+
+-- Reset progress bar
+progressFill.Size = UDim2.new(0, 0, 1, 0)
+percentLabel.Text = "0%"
+
+-- Fill over 10 minutes (600 seconds)
+for i = 0, 100 do
+    progressFill.Size = UDim2.new(i / 100, 0, 1, 0)
+    percentLabel.Text = i .. "%"
+    wait(6)  -- 100 * 6s = 600s = 10 minutes
+end
+
+-- After 100%, hide loading screen
+wait(1)
+mainFrame.Visible = false
